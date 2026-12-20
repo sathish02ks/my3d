@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY3D DESIGN</title>
+<meta name="claude:search" content="A sample website for a 3D printing service. Customers can see materials, get a rough price from size or an STL file, and prepare an order request to send. Prices and business details are placeholders.">
+<style>
+:root{--bg:#0b3d91;--card:#12489f;--ink:#ffffff;--mut:#cfdfff;--line:#4a74c0;--acc:#ff9a52}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:linear-gradient(160deg,#061f52 0%,#1565c0 100%) var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+section,header,nav,footer{max-width:900px;margin:auto;padding:28px 18px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15}
+h2{margin-bottom:14px}
+p,small{color:var(--mut)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+label{display:block;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.btn{display:inline-block;background:var(--acc);color:#10204a;border:0;border-radius:8px;padding:11px 18px;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px">
+  <span style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Logo"><path d="M20 3 35 11.5 20 20 5 11.5Z" fill="#ffffff"/><path d="M5 11.5 20 20v17L5 28.500Z" fill="#ff9a52"/><path d="M35 11.5 20 20v17l15-8.500Z" fill="#8fb8ff"/></svg><strong class="biz"></strong></span>
+  <span><a class="go" href="#services">Services</a> &nbsp; <a class="go" href="#quote">Price</a> &nbsp; <a class="go" href="#order">Order</a></span>
+</nav>
+<style>nav a{color:var(--ink)}</style>
+
+<header>
+  <h1>FROM IDEAS TO REALITY.</h1>
+  <p style="margin:12px 0 18px">Prototypes, spare parts, gifts and projects. Send us your design or just describe what you need.</p>
+  <a class="btn go" href="#quote">Get a rough price</a>
+</header>
+
+<section id="services">
+  <h2>Materials</h2>
+  <div class="grid">
+    <div class="card"><h3>PLA</h3><p>Good for models, decor and prototypes.</p><button type="button" class="btn" style="margin-top:12px" onclick="document.getElementById('info-PLA').showModal()">View details</button></div>
+    <div class="card"><h3>PETG</h3><p>Tougher, good for functional parts.</p><button type="button" class="btn" style="margin-top:12px" onclick="document.getElementById('info-PETG').showModal()">View details</button></div>
+   
+  </div>
+  <h2 style="margin-top:28px">How it works</h2>
+  <div class="grid">
+    <div class="card"><b>1. Share</b><p>Send your STL file, photo or sketch.</p></div>
+    <div class="card"><b>2. Confirm</b><p>We check it and confirm price and time.</p></div>
+    <div class="card"><b>3. Receive</b><p>We print, finish and deliver.</p></div>
+  </div>
+</section>
+
+<section id="quote">
+  <h2>Price estimate</h2>
+  <div class="card">
+    <div class="grid">
+      <label>Material<select id="mat"></select></label>
+      <label>Weight in grams<input id="grams" type="number" min="1" value="50"></label>
+      <label>Quantity<input id="qty" type="number" min="1" value="1"></label>
+    </div>
+    <label style="margin-top:14px">Don't know the weight? Choose an STL file (in mm)<input id="stl" type="file" accept=".stl"></label>
+    <small id="stlInfo">The file is read on your device only. It is not uploaded.</small>
+    <h2 id="price" style="margin:14px 0 0" aria-live="polite"></h2>
+    <small>Sample rates. Final price is confirmed after we check the design.</small>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Send your request</h2>
+  <form class="card" id="form">
+    <div class="grid">
+      <label>Your name<input id="name" required></label>
+      <label>Phone or email<input id="contact" required></label>
+      <label>Colour<input id="colour" placeholder="e.g. black"></label>
+    </div>
+    <label style="margin:14px 0">What do you need?<textarea id="details" rows="4" required></textarea></label>
+    <button class="btn">Prepare my request</button>
+    <div id="result" hidden style="margin-top:16px">
+      <p><b>Not sent yet.</b> Send it using a button below, and attach your design file in the chat or email.</p>
+      <textarea id="msg" rows="8" readonly></textarea>
+      <p style="margin-top:8px"><a class="btn" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a> <button class="btn" type="button" id="copy">Copy text</button></p>
+      <p>Or email <a id="mail"></a></p>
+    </div>
+  </form>
+</section>
+
+<dialog id="info-PLA" class="card" aria-label="PLA details"><h3>PLA</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: rigid, but can crack on impact</li><li>Heat: softens at about 55 to 60°C, so keep it out of hot cars</li><li>Finish: smooth with good detail</li><li>Best for: models, decor, gifts and prototypes</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
+<dialog id="info-PETG" class="card" aria-label="PETG details"><h3>PETG</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and slightly flexible</li><li>Heat: handles about 70°C, more than PLA</li><li>Finish: glossy, with slightly less fine detail</li><li>Best for: brackets, holders, spare parts and outdoor use</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
+<style>dialog{margin:auto;color:var(--ink);max-width:min(420px,90vw)}dialog::backdrop{background:#000a}</style>
+
+<footer><small><span class="biz"></span> · Phone: <span id="ph"></span></small></footer>
+
+<script>
+// ===== CHANGE THESE TO YOUR OWN DETAILS =====
+const SHOP = {
+  name: "MY3D DESIGN ",
+  whatsapp: "917259886474",                 // country code + number, digits only (91XXXXXXXXXX)
+  email: "you@example.com",
+  setupFee: 50,                 // ₹ per order
+  rates: { PLA: 6, PETG: 8, Resin: 15 },          // ₹ per gram
+  density: { PLA: 1.24, PETG: 1.27, Resin: 1.15 } // g per cm³
+};
+const $ = id => document.getElementById(id);
+document.querySelectorAll(".biz").forEach(e => e.textContent = SHOP.name);
+$("ph").textContent = SHOP.whatsapp ? "+" + SHOP.whatsapp : "add your number";
+Object.keys(SHOP.rates).forEach(m => $("mat").add(new Option(m)));
+document.querySelectorAll(".go").forEach(a => a.onclick = e => {
+  e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView();
+});
+
+let volume = 0, total = 0;
+function update() {
+  const g = Math.max(0, +$("grams").value), q = Math.max(1, Math.floor(+$("qty").value) || 1);
+  total = Math.round(g * SHOP.rates[$("mat").value] * q + SHOP.setupFee);
+  $("price").textContent = g ? "About ₹" + total.toLocaleString("en-IN") : "Enter the weight";
+}
+function fromVolume() {
+  if (volume) $("grams").value = Math.ceil(volume * SHOP.density[$("mat").value]);
+  update();
+}
+$("mat").onchange = fromVolume;
+$("grams").oninput = () => { volume = 0; update(); };
+$("qty").oninput = update;
+
+// Solid volume of an STL mesh in cm³ (binary or text)
+function stlVolume(buf) {
+  const d = new DataView(buf), pts = [];
+  const n = buf.byteLength >= 84 ? d.getUint32(80, true) : 0;
+  if (n && 84 + n * 50 === buf.byteLength) {
+    for (let i = 0; i < n; i++)
+      for (let v = 0; v < 3; v++) {
+        const o = 96 + i * 50 + v * 12;
+        pts.push([d.getFloat32(o, true), d.getFloat32(o + 4, true), d.getFloat32(o + 8, true)]);
+      }
+  } else {
+    for (const m of new TextDecoder().decode(buf).matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g))
+      pts.push([+m[1], +m[2], +m[3]]);
+  }
+  let sum = 0;
+  for (let i = 0; i + 2 < pts.length; i += 3) {
+    const [a, b, c] = [pts[i], pts[i + 1], pts[i + 2]];
+    sum += a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]);
+  }
+  return Math.abs(sum) / 6000;
+}
+$("stl").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const v = stlVolume(await f.arrayBuffer());
+    if (!(v > 0)) throw 0;
+    volume = v; fromVolume();
+    $("stlInfo").textContent = f.name + ": " + v.toFixed(1) + " cm³. Weight assumes a solid part, so hollow prints weigh less.";
+  } catch { volume = 0; $("stlInfo").textContent = "Could not read this file. Please enter the weight."; }
+};
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const text = `Hello ${SHOP.name}, I want a 3D print.
+Name: ${$("name").value}
+Contact: ${$("contact").value}
+Material: ${$("mat").value}
+Colour: ${$("colour").value || "any"}
+Weight: ${$("grams").value} g, Quantity: ${$("qty").value}
+Estimate shown: ₹${total}
+Details: ${$("details").value}`;
+  $("msg").value = text;
+  $("wa").href = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
+  $("mail").textContent = SHOP.email;
+  $("mail").href = `mailto:${SHOP.email}?subject=3D print request&body=${encodeURIComponent(text)}`;
+  $("result").hidden = false;
+};
+$("copy").onclick = () => navigator.clipboard.writeText($("msg").value)
+  .then(() => $("copy").textContent = "Copied")
+  .catch(() => $("msg").select());
+update();
+</script>
+</body>
+</html>

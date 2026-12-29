@@ -20,6 +20,8 @@ label{display:block;font-weight:600;font-size:.9rem}
 input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 .btn{display:inline-block;background:var(--acc);color:#10204a;border:0;border-radius:8px;padding:11px 18px;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
 .btn-w{background:#fff;color:#10204a}
+#gallery{display:block;columns:220px;column-gap:14px}
+#gallery .card{break-inside:avoid;margin-bottom:14px;padding:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -51,7 +53,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 
 <section id="work">
   <h2>Our Work</h2>
-  <p style="margin-bottom:16px">A few examples of what we can print for you.</p>
+  <p style="margin-bottom:16px">Some of the things we have printed.</p>
   <div class="grid" id="gallery"></div>
 </section>
 
@@ -119,14 +121,18 @@ const SHOP = {
   whatsapp: "919164902533",                 // country code + number, digits only (91XXXXXXXXXX)
   email: "rayacheluva@gmail.com",
   setupFee: 50,                 // ₹ per order
-  // Sample works. For each one, put your photo in the "works" folder and write its path in img, e.g. "works/1.jpg"
+  // Our work. To add one, upload the photo to the "works" folder and add a line like this
   works: [
-    { title: "Prototype parts", desc: "Test your design before making many.", img: "" },
-    { title: "Spare parts", desc: "Replacement parts for things that are hard to find.", img: "" },
-    { title: "Gifts and keychains", desc: "Personalised names, logos and small gifts.", img: "" },
-    { title: "Phone stands and holders", desc: "Useful items for the desk and home.", img: "" },
-    { title: "Miniatures and models", desc: "Detailed models and display pieces.", img: "" },
-    { title: "College projects", desc: "Casings, brackets and parts for project work.", img: "" }
+    { title: "Dragon statue", img: "works/1.jpg" },
+    { title: "Couple figurine", img: "works/2.jpg" },
+    { title: "Decorated horse", img: "works/3.jpg" },
+    { title: "Ganesha in suit", img: "works/4.jpg" },
+    { title: "Little Krishna with flute", img: "works/5.jpg" },
+    { title: "Flexible dragon keychain", img: "works/6.jpg" },
+    { title: "Lord Shiva statue", img: "works/7.jpg" },
+    { title: "Foldable phone stand keychains", img: "works/8.jpg" },
+    { title: "Foldable phone stands", img: "works/9.jpg" },
+    { title: "Fire dragon on volcano", img: "works/10.jpg" }
   ],
   rates: { PLA: 5, PETG: 8, ABS: 10, TPU: 8, "Carbon fiber": 15 },          // ₹ per gram
   density: { PLA: 1.24, PETG: 1.27, ABS: 1.04, TPU: 1.21, "Carbon fiber": 1.3 } // g per cm³
@@ -137,10 +143,8 @@ $("ph").textContent = SHOP.whatsapp ? "+" + SHOP.whatsapp : "add your number";
 Object.keys(SHOP.rates).forEach(m => $("mat").add(new Option(m)));
 SHOP.works.forEach(w => {
   const c = document.createElement("div"); c.className = "card";
-  c.innerHTML = (w.img
-    ? `<img src="${w.img}" alt="${w.title}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px">`
-    : `<div style="aspect-ratio:4/3;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--mut)">Photo coming soon</div>`)
-    + `<h3 style="margin-top:10px">${w.title}</h3><p>${w.desc}</p>`;
+  c.innerHTML = `<img src="${w.img}" alt="${w.title}" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px">`
+    + `<h3 style="margin-top:8px;font-size:1rem">${w.title}</h3>`;
   $("gallery").append(c);
 });
 function route() {

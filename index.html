@@ -44,6 +44,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
     <div class="card"><h3>PETG</h3><button type="button" class="btn btn-w" style="margin-top:12px" onclick="document.getElementById('info-PETG').showModal()">View details</button></div>
     <div class="card"><h3>ABS</h3><button type="button" class="btn btn-w" style="margin-top:12px" onclick="document.getElementById('info-ABS').showModal()">View details</button></div>
     <div class="card"><h3>TPU</h3><button type="button" class="btn btn-w" style="margin-top:12px" onclick="document.getElementById('info-TPU').showModal()">View details</button></div>
+    <div class="card"><h3>Carbon fiber</h3><button type="button" class="btn btn-w" style="margin-top:12px" onclick="document.getElementById('info-CF').showModal()">View details</button></div>
    
   </div>
   <h2 style="margin-top:28px">How it works</h2>
@@ -97,6 +98,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 <dialog id="info-PETG" class="card" aria-label="PETG details"><h3>PETG</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and slightly flexible</li><li>Finish: glossy, with slightly less fine detail</li><li>Best for: brackets, holders, spare parts and outdoor use</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-ABS" class="card" aria-label="ABS details"><h3>ABS</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and impact resistant</li><li>Finish: matte, can be smoothed with acetone</li><li>Best for: enclosures, car parts and tools</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-TPU" class="card" aria-label="TPU details"><h3>TPU</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: flexible, stretches and bounces back</li><li>Finish: soft, slightly rubbery</li><li>Best for: phone cases, gaskets, grips and wearables</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
+<dialog id="info-CF" class="card" aria-label="Carbon fiber details"><h3>Carbon fiber</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: very stiff and strong, but not flexible</li><li>Finish: matte with a carbon texture</li><li>Best for: drone parts, brackets, frames and light strong parts</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <style>dialog{margin:auto;color:var(--ink);max-width:min(420px,90vw)}dialog::backdrop{background:#000a}</style>
 
 <footer><small><span class="biz"></span> · Phone: <span id="ph"></span></small></footer>
@@ -108,8 +110,8 @@ const SHOP = {
   whatsapp: "919164902533",                 // country code + number, digits only (91XXXXXXXXXX)
   email: "rayacheluva@gmail.com",
   setupFee: 50,                 // ₹ per order
-  rates: { PLA: 6, PETG: 6, ABS: 6, TPU: 6 },          // ₹ per gram
-  density: { PLA: 1.24, PETG: 1.27, ABS: 1.04, TPU: 1.21 } // g per cm³
+  rates: { PLA: 5, PETG: 8, ABS: 10, TPU: 8, "Carbon fiber": 15 },          // ₹ per gram
+  density: { PLA: 1.24, PETG: 1.27, ABS: 1.04, TPU: 1.21, "Carbon fiber": 1.3 } // g per cm³
 };
 const $ = id => document.getElementById(id);
 document.querySelectorAll(".biz").forEach(e => e.textContent = SHOP.name);

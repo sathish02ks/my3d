@@ -20,12 +20,18 @@ label{display:block;font-weight:600;font-size:.9rem}
 input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 .btn{display:inline-block;background:var(--acc);color:#10204a;border:0;border-radius:8px;padding:11px 18px;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
 .btn-w{background:#fff;color:#10204a}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0a0f1c url(bg.jpg) center/cover;transition:opacity .6s;cursor:pointer}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:min(220px,60vw);height:auto;background:#fff;border-radius:18px;padding:10px;animation:pop .8s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 #gallery{display:block;columns:220px;column-gap:14px}
 #gallery .card{break-inside:avoid;margin-bottom:14px;padding:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="splash"><img src="logo.png" alt="MY3D logo"></div>
+<noscript><style>#splash{display:none}</style></noscript>
 <nav style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px">
   <span style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="MY3D logo" style="height:56px;width:auto;background:#fff;border-radius:10px;padding:3px"><strong class="biz"></strong></span>
 </nav>
@@ -229,6 +235,11 @@ $("copy").onclick = () => navigator.clipboard.writeText($("msg").value)
   .then(() => $("copy").textContent = "Copied")
   .catch(() => $("msg").select());
 update();
+// Opening screen: show the logo in the middle, then fade out
+const splash = $("splash");
+const closeSplash = () => { splash.classList.add("hide"); setTimeout(() => splash.remove(), 700); };
+splash.onclick = closeSplash;
+setTimeout(closeSplash, 2200);
 </script>
 </body>
 </html>

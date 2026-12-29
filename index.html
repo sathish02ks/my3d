@@ -28,7 +28,6 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 <body>
 <nav style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px">
   <span style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="MY3D logo" style="height:56px;width:auto;background:#fff;border-radius:10px;padding:3px"><strong class="biz"></strong></span>
-  <span><a class="go" href="#services">Services</a> &nbsp; <a class="go" href="#quote">Price</a> &nbsp; <a class="go" href="#order">Order</a></span>
 </nav>
 <style>nav a{color:var(--ink)}</style>
 
@@ -117,7 +116,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 <dialog id="info-CF" class="card" aria-label="Carbon fiber details"><h3>Carbon fiber</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: very stiff and strong, but not flexible</li><li>Finish: matte with a carbon texture</li><li>Best for: drone parts, brackets, frames and light strong parts</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <style>dialog{margin:auto;color:var(--ink);max-width:min(420px,90vw)}dialog::backdrop{background:#000a}</style>
 
-<footer><small><span class="biz"></span> · Phone: <span id="ph"></span></small></footer>
+<footer><small><span class="biz"></span></small></footer>
 
 <script>
 // ===== CHANGE THESE TO YOUR OWN DETAILS =====
@@ -148,7 +147,6 @@ const SHOP = {
 };
 const $ = id => document.getElementById(id);
 document.querySelectorAll(".biz").forEach(e => e.textContent = SHOP.name);
-$("ph").textContent = SHOP.whatsapp ? "+" + SHOP.whatsapp : "add your number";
 Object.keys(SHOP.rates).forEach(m => $("mat").add(new Option(m)));
 SHOP.works.forEach(w => {
   const c = document.createElement("div"); c.className = "card";

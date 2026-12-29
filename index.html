@@ -47,7 +47,16 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
     <div class="card"><h3>Carbon fiber</h3><button type="button" class="btn btn-w" style="margin-top:12px" onclick="document.getElementById('info-CF').showModal()">View details</button></div>
    
   </div>
-  <h2 style="margin-top:28px">How it works</h2>
+</section>
+
+<section id="work">
+  <h2>Our Work</h2>
+  <p style="margin-bottom:16px">A few examples of what we can print for you.</p>
+  <div class="grid" id="gallery"></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
   <div class="grid">
     <div class="card"><b>1. Share</b><p>Send your STL file, photo or sketch.</p></div>
     <div class="card"><b>2. Confirm</b><p>We check it and confirm price and time.</p></div>
@@ -93,15 +102,6 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 </section>
 
 </div>
-<div id="workpage" hidden>
-<div style="max-width:900px;margin:auto;padding:8px 18px 0"><a class="btn btn-w" href="#home">&larr; Back to home</a></div>
-<section id="work">
-  <h2>Our Work</h2>
-  <p style="margin-bottom:16px">A few examples of what we can print for you.</p>
-  <div class="grid" id="gallery"></div>
-  <p style="margin-top:20px"><a class="btn btn-w" href="#quote">Get a rough price</a></p>
-</section>
-</div>
 
 <dialog id="info-PLA" class="card" aria-label="PLA details"><h3>PLA</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: rigid, but can crack on impact</li><li>Finish: smooth with good detail</li><li>Best for: models, decor, gifts and prototypes</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-PETG" class="card" aria-label="PETG details"><h3>PETG</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and slightly flexible</li><li>Finish: glossy, with slightly less fine detail</li><li>Best for: brackets, holders, spare parts and outdoor use</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
@@ -144,8 +144,8 @@ SHOP.works.forEach(w => {
   $("gallery").append(c);
 });
 function route() {
-  const h = location.hash.slice(1), price = h === "quote" || h === "order", work = h === "work";
-  $("home").hidden = price || work; $("pricepage").hidden = !price; $("workpage").hidden = !work;
+  const h = location.hash.slice(1), price = h === "quote" || h === "order";
+  $("home").hidden = price; $("pricepage").hidden = !price;
   const el = h && document.getElementById(h);
   if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
 }

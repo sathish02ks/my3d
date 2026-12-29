@@ -30,6 +30,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 </nav>
 <style>nav a{color:var(--ink)}</style>
 
+<div id="home">
 <header>
   <h1>FROM IDEAS TO REALITY.</h1>
   <p style="margin:12px 0 18px">Prototypes, spare parts, gifts and projects. Send us your design or just describe what you need.</p>
@@ -53,7 +54,10 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
   </div>
 </section>
 
-<section id="quote" hidden>
+</div>
+<div id="pricepage" hidden>
+<div style="max-width:900px;margin:auto;padding:8px 18px 0"><a class="btn btn-w" href="#home">&larr; Back to home</a></div>
+<section id="quote">
   <h2>Price estimate</h2>
   <div class="card">
     <div class="grid">
@@ -87,6 +91,8 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
   </form>
 </section>
 
+</div>
+
 <dialog id="info-PLA" class="card" aria-label="PLA details"><h3>PLA</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: rigid, but can crack on impact</li><li>Heat: softens at about 55 to 60°C, so keep it out of hot cars</li><li>Finish: smooth with good detail</li><li>Best for: models, decor, gifts and prototypes</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-PETG" class="card" aria-label="PETG details"><h3>PETG</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and slightly flexible</li><li>Heat: handles about 70°C, more than PLA</li><li>Finish: glossy, with slightly less fine detail</li><li>Best for: brackets, holders, spare parts and outdoor use</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-ABS" class="card" aria-label="ABS details"><h3>ABS</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and impact resistant</li><li>Heat: handles about 90 to 100°C</li><li>Finish: matte, can be smoothed with acetone</li><li>Best for: enclosures, car parts and tools</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
@@ -109,9 +115,14 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll(".biz").forEach(e => e.textContent = SHOP.name);
 $("ph").textContent = SHOP.whatsapp ? "+" + SHOP.whatsapp : "add your number";
 Object.keys(SHOP.rates).forEach(m => $("mat").add(new Option(m)));
-document.querySelectorAll(".go").forEach(a => a.onclick = e => {
-  e.preventDefault(); const t = document.querySelector(a.getAttribute("href")); t.hidden = false; t.scrollIntoView();
-});
+function route() {
+  const h = location.hash.slice(1), price = h === "quote" || h === "order";
+  $("home").hidden = price; $("pricepage").hidden = !price;
+  const el = h && document.getElementById(h);
+  if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
 
 let volume = 0, total = 0;
 function update() {

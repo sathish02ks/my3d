@@ -53,7 +53,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
   </div>
 </section>
 
-<section id="quote">
+<section id="quote" hidden>
   <h2>Price estimate</h2>
   <div class="card">
     <div class="grid">
@@ -110,7 +110,7 @@ document.querySelectorAll(".biz").forEach(e => e.textContent = SHOP.name);
 $("ph").textContent = SHOP.whatsapp ? "+" + SHOP.whatsapp : "add your number";
 Object.keys(SHOP.rates).forEach(m => $("mat").add(new Option(m)));
 document.querySelectorAll(".go").forEach(a => a.onclick = e => {
-  e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView();
+  e.preventDefault(); const t = document.querySelector(a.getAttribute("href")); t.hidden = false; t.scrollIntoView();
 });
 
 let volume = 0, total = 0;

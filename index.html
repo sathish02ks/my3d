@@ -26,7 +26,7 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 <body>
 <nav style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;padding-block:16px">
   <span style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="MY3D logo" style="height:56px;width:auto;background:#fff;border-radius:10px;padding:3px"><strong class="biz"></strong></span>
-  <span><a class="go" href="#services">Services</a> &nbsp; <a class="go" href="#quote">Price</a> &nbsp; <a class="go" href="#order">Order</a></span>
+  <span><a class="go" href="#services">Services</a> &nbsp; <a class="go" href="#work">Our Work</a> &nbsp; <a class="go" href="#quote">Price</a> &nbsp; <a class="go" href="#order">Order</a></span>
 </nav>
 <style>nav a{color:var(--ink)}</style>
 
@@ -93,6 +93,15 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 </section>
 
 </div>
+<div id="workpage" hidden>
+<div style="max-width:900px;margin:auto;padding:8px 18px 0"><a class="btn btn-w" href="#home">&larr; Back to home</a></div>
+<section id="work">
+  <h2>Our Work</h2>
+  <p style="margin-bottom:16px">A few examples of what we can print for you.</p>
+  <div class="grid" id="gallery"></div>
+  <p style="margin-top:20px"><a class="btn btn-w" href="#quote">Get a rough price</a></p>
+</section>
+</div>
 
 <dialog id="info-PLA" class="card" aria-label="PLA details"><h3>PLA</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: rigid, but can crack on impact</li><li>Finish: smooth with good detail</li><li>Best for: models, decor, gifts and prototypes</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-PETG" class="card" aria-label="PETG details"><h3>PETG</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and slightly flexible</li><li>Finish: glossy, with slightly less fine detail</li><li>Best for: brackets, holders, spare parts and outdoor use</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
@@ -110,6 +119,15 @@ const SHOP = {
   whatsapp: "919164902533",                 // country code + number, digits only (91XXXXXXXXXX)
   email: "rayacheluva@gmail.com",
   setupFee: 50,                 // ₹ per order
+  // Sample works. For each one, put your photo in the "works" folder and write its path in img, e.g. "works/1.jpg"
+  works: [
+    { title: "Prototype parts", desc: "Test your design before making many.", img: "" },
+    { title: "Spare parts", desc: "Replacement parts for things that are hard to find.", img: "" },
+    { title: "Gifts and keychains", desc: "Personalised names, logos and small gifts.", img: "" },
+    { title: "Phone stands and holders", desc: "Useful items for the desk and home.", img: "" },
+    { title: "Miniatures and models", desc: "Detailed models and display pieces.", img: "" },
+    { title: "College projects", desc: "Casings, brackets and parts for project work.", img: "" }
+  ],
   rates: { PLA: 5, PETG: 8, ABS: 10, TPU: 8, "Carbon fiber": 15 },          // ₹ per gram
   density: { PLA: 1.24, PETG: 1.27, ABS: 1.04, TPU: 1.21, "Carbon fiber": 1.3 } // g per cm³
 };
@@ -117,9 +135,17 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll(".biz").forEach(e => e.textContent = SHOP.name);
 $("ph").textContent = SHOP.whatsapp ? "+" + SHOP.whatsapp : "add your number";
 Object.keys(SHOP.rates).forEach(m => $("mat").add(new Option(m)));
+SHOP.works.forEach(w => {
+  const c = document.createElement("div"); c.className = "card";
+  c.innerHTML = (w.img
+    ? `<img src="${w.img}" alt="${w.title}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px">`
+    : `<div style="aspect-ratio:4/3;border-radius:8px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--mut)">Photo coming soon</div>`)
+    + `<h3 style="margin-top:10px">${w.title}</h3><p>${w.desc}</p>`;
+  $("gallery").append(c);
+});
 function route() {
-  const h = location.hash.slice(1), price = h === "quote" || h === "order";
-  $("home").hidden = price; $("pricepage").hidden = !price;
+  const h = location.hash.slice(1), price = h === "quote" || h === "order", work = h === "work";
+  $("home").hidden = price || work; $("pricepage").hidden = !price; $("workpage").hidden = !work;
   const el = h && document.getElementById(h);
   if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
 }

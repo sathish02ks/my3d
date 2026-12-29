@@ -51,12 +51,6 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
   </div>
 </section>
 
-<section id="work">
-  <h2>Our Work</h2>
-  <p style="margin-bottom:16px">Some of the things we have printed.</p>
-  <div class="grid" id="gallery"></div>
-</section>
-
 <section id="how">
   <h2>How it works</h2>
   <div class="grid">
@@ -105,6 +99,16 @@ input,select,textarea{width:100%;padding:10px;margin-top:4px;font:inherit;color:
 
 </div>
 
+<div id="workpage" hidden>
+<div style="max-width:900px;margin:auto;padding:8px 18px 0"><a class="btn btn-w" href="#home">&larr; Back to home</a></div>
+<section id="work">
+  <h2>Our Work</h2>
+  <p style="margin-bottom:16px">Some of the things we have printed.</p>
+  <div class="grid" id="gallery"></div>
+  <p style="margin-top:20px"><a class="btn btn-w" href="#quote">Get a rough price</a></p>
+</section>
+</div>
+
 <dialog id="info-PLA" class="card" aria-label="PLA details"><h3>PLA</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: rigid, but can crack on impact</li><li>Finish: smooth with good detail</li><li>Best for: models, decor, gifts and prototypes</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-PETG" class="card" aria-label="PETG details"><h3>PETG</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and slightly flexible</li><li>Finish: glossy, with slightly less fine detail</li><li>Best for: brackets, holders, spare parts and outdoor use</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
 <dialog id="info-ABS" class="card" aria-label="ABS details"><h3>ABS</h3><ul style="margin:10px 0 16px;padding-left:20px"><li>Strength: tough and impact resistant</li><li>Finish: matte, can be smoothed with acetone</li><li>Best for: enclosures, car parts and tools</li></ul><form method="dialog"><button class="btn">Close</button></form></dialog>
@@ -148,8 +152,8 @@ SHOP.works.forEach(w => {
   $("gallery").append(c);
 });
 function route() {
-  const h = location.hash.slice(1), price = h === "quote" || h === "order";
-  $("home").hidden = price; $("pricepage").hidden = !price;
+  const h = location.hash.slice(1), price = h === "quote" || h === "order", work = h === "work";
+  $("home").hidden = price || work; $("pricepage").hidden = !price; $("workpage").hidden = !work;
   const el = h && document.getElementById(h);
   if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
 }
